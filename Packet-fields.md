@@ -1,7 +1,8 @@
 This is a summary of all classes and their header fields (name, format, default value):
 
-<code>
-Class XYZ:  
-   X, H, 0x1234  
-   Y, None, b"1234"  
-</code>
+|Module | Class name | Field name | Format | Default value |
+|:------|:-----------|:-----------|:-------|:--------------|
+|layer12.module|SomeClassName|somename2|H| 0x1234 |
+||| somename2 | I | 0x1234 |
+||| somename3 | B | 0x1234 |
+
