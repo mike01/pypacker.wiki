@@ -1,5 +1,3 @@
-# Pypacker: general introduction
-
 This is a general user-introduction to pypacker and will cover the topics of
 creating, analyzing, sending and receiving packets. For a quick dive-into
 check out the examples in the/examples directory.
@@ -10,9 +8,9 @@ In order to do anything with pypacker all relevant layers have to be imported.
 This will look like: from pypacker.layerX import PacketCLass. The following
 statement will import the ethernet layer:
 
-`python
+```python
 from pypacker.layer12 import ethernet
-`
+```
 
 Now the Ethernet class contained in the ethernet packet can be used:
 
