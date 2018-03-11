@@ -2,7 +2,7 @@ This is a general user-introduction to pypacker and will cover the topics of
 creating, analyzing, sending and receiving packets. For a quick dive-into
 check out the examples in the/examples directory.
 
-## Needed imports
+# Needed imports
 
 In order to do anything with pypacker all relevant layers have to be imported.
 This will look like: from pypacker.layerX import PacketCLass. The following
@@ -14,24 +14,24 @@ from pypacker.layer12 import ethernet
 
 Now the Ethernet class contained in the ethernet packet can be used:
 
-`python
+```python
 ether = ethernet.Ethernet()
 `
 
 The following examples assume all relevant layers and classes have been imported.
 
 
-## Creating custom packets
+# Creating custom packets
 
 There are two ways to create custom packets: Using keyword constructor or
 giving raw bytes:
 
-`
+```python
 # keyword consturctor
 ether = Ethernet(src_s="aa:bb:cc:dd:ee:ff")
 # init using raw bytes
 ether = Ethernet(b"\xAA\xBB\xCC\xDD\xEE\xFF\xAA\xBB\xCC\xDD\xEE\xFF\x00\x00\xFF\xFF")
-`
+```
 
 Note that only the src address was given using the keyword constructor.
 Generally all fields left out will be set to default values defined in the
@@ -42,13 +42,13 @@ supported after all e.g. via 'src=b"\\xAA\\xBB\\xCC\\xDD\\xEE\\xFF'.
 
 After instantiation all header fields can be further changed:
 
-`
+```python
 # change destination like this..
 ether.dst_s="aa:bb:cc:dd:ee:ff"
 # ..this is the same as that
 ether.dst= b"\xAA\xBB\xCC\xDD\xEE\xFF"
 ether.bin()
-`
+```
 
 Packets can contain simple (static and dynamic) and list style fields (aka TriggerList).
 Simple ones are like python integers or byte strings. Byte fields have a fixed length except
@@ -61,7 +61,7 @@ The kind of content for this header depends on the class itself.
 List style headers can be identified via format "None" and a TriggerList-like value.
 As static fields already have been introduced the following examples will clear up handling dynamic ones::
 
-`
+```python
 # init packet having dynamic fields
 # single value
 ip = IP(src_s="127.0.0.1", opts=[IPOptMulti(type=IP_OPT_TS, len=3, body_bytes=b"\x00\x01")])
@@ -69,29 +69,29 @@ ip = IP(src_s="127.0.0.1", opts=[IPOptMulti(type=IP_OPT_TS, len=3, body_bytes=b"
 ip = IP(src_s="127.0.0.1", opts=[IPOptMulti(type=IP_OPT_TS, len=2, body_bytes=b"\x00\x01"), IPOptSingle(type=IP_OPT_EOOL)])
 # change dynamic field after instantiation
 ip.opts=IPOptSingle(type=IP_OPT_EOOL)
-`
+```
 
 Dynamic fields generally expect raw bytes, tuples or Packets itself depending on the implementation.
 As dynamic fields are basically python lists itself, all list operations can be applied, too:
 
-`
+```python
 del ip.opts[0]
 ip.opts.insert(1, IPOptMulti(type=IP_OPT_TS, len=2, body_bytes=b"\x00\x01"))
 ip.opts.append(IPOptMulti(type=IP_OPT_TS, len=2, body_bytes=b"\x00\x01"))
-`
+```
 
-Layers can be concatenated using "+"::
+Layers can be concatenated using "+":
 
-`
+```python
 # create a new packet composed of concatenated ethernet, ip and tcp layer
 packet = Ethernet() + IP() + TCP()
 # dump raw bytes of all concatenated layers
 packet.bin()
-`
+```
 
 Note: Changes to a packet will also change the original packet instances used to build "packet" and vise versa:
 
-`
+```python
 ip1 = IP()
 tcp1 = TCP()
 packet = ip1 + tcp1
@@ -99,45 +99,45 @@ packet = ip1 + tcp1
 packet.p = 123
 # this will also change packet.tcp1.sport
 tcp1.sport = 123
-`
+```
 
 Note: Auto-update fields like checksums, lengths etc. (eg "sum" in IP) will not be updated until calling bin().
 This can be disabled by calling bin(update_auto_fields=False) to set custom values eg for fuzzing purposes.
 
 
-## Analyzing packets
+# Analyzing packets
 
 All header values can be retrieved like in the previous examples. To check if
 a packet matches an other e.g. to find an answer packet, using the direction()
 method can become in handy. This will return the constants DIR_SAME, DIR_REV or DIR_UNKNOWN
 or an "OR"-concatination of some::
 
-`
+```python
 # DIR_SAME, DIR_REV, DIR_UNKNOWN or combination of any of them
 direction = ether1.direction
 # check direction explicitly
 if ether1.is_direction(ether2, DIR_REV):
 	print("found answer packet!")
-`
+```
 
 All present layers can be accessed using the index notation::
 
-`
+```python
 tcp = ethernet[TCP]
 # no TCP layer found
 if tcp is None:
 	print("no TCP layer found: %s" % tcp)
 # this is equivalent to the previous example (assuming TCP is really present)
 tcp = ethernet.ip.tcp
-`
+```
 
-## Read/write packets from/to file
+# Read/write packets from/to file
 
 
 Pypacker supports reading and writing pcap files. The ppcap
 module is responsible for this task:
 
-`
+```python
 from pypacker import ppcap
 # open file to be read
 pcap = ppcap.Reader(filename="my_packets.pcap")
@@ -146,15 +146,15 @@ for ts, buf in pcap:
 	eth = ethernet.Ethernet(buf)
 	print("time (nanoseconds): %d, packet: %s:" % (ts, eth))
 pcap.close()
-`
+```
 
-## Send and receive packets
+# Send and receive packets
 
 Using the SocketHndl class one can send and receive packets at OSI layer 2 and 3.
 This supports simple receiving/sending, advanced receiving using filters and
 send/receiving auto-matching answers. The following examples will clear this up:
 
-`
+```python
 from pypacker import psocket
 
 # open sockets using the socket handler
@@ -173,4 +173,4 @@ print("answer was: %s" % pkts[0])
 # close sockets
 sock_l2.close()
 sock_l3.close()
-`
+```
