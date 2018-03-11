@@ -59,20 +59,20 @@ the value to "None" and re-activated by setting an appropriate value.
 In contrast to this, list style headers can contain Packets, tuples as key/value pairs and bytes.
 The kind of content for this header depends on the class itself.
 List style headers can be identified via format "None" and a TriggerList-like value.
-As static fields already have been introduced the following examples will clear up handling dynamic ones::
+As simple fields already have been introduced the following examples will clear up handling TriggerList ones:
 
 ```python
-# init packet having dynamic fields
+# init packet having TriggerList fields
 # single value
 ip = IP(src_s="127.0.0.1", opts=[IPOptMulti(type=IP_OPT_TS, len=3, body_bytes=b"\x00\x01")])
 # multiple values
 ip = IP(src_s="127.0.0.1", opts=[IPOptMulti(type=IP_OPT_TS, len=2, body_bytes=b"\x00\x01"), IPOptSingle(type=IP_OPT_EOOL)])
-# change dynamic field after instantiation
+# change TriggerList field after instantiation
 ip.opts=IPOptSingle(type=IP_OPT_EOOL)
 ```
 
-Dynamic fields generally expect raw bytes, tuples or Packets itself depending on the implementation.
-As dynamic fields are basically python lists itself, all list operations can be applied, too:
+TriggerList fields generally expect raw bytes, tuples or Packets itself depending on the implementation.
+As TriggerList fields are basically python lists itself, all list operations can be applied, too:
 
 ```python
 del ip.opts[0]
