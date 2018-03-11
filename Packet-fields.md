@@ -1,4 +1,4 @@
-This is a summary of all packet classes and their header fields (name, format, default value):
+This is a summary of all packet classes and their header fields (name, format, default value) excluding convenient access fields (varname_s):
 
 |Module | Class name | Field name | Format | Default value |
 |:------|:-----------|:-----------|:-------|:--------------|
