@@ -16,7 +16,7 @@ Now the Ethernet class contained in the ethernet packet can be used:
 
 ```python
 ether = ethernet.Ethernet()
-`
+```
 
 The following examples assume all relevant layers and classes have been imported.
 
