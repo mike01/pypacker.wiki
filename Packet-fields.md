@@ -1,4 +1,4 @@
-This is a summary of all packet classes and their header fields (name, format, default value) excluding convenient access fields (varname_s). Autocompletion won't work in IDEs for `__hdr__`  var so we have to do it this way.
+This is a summary of all packet classes and their header fields (name, format, default value) excluding convenient access fields (varname_s). Autocompletion won't work in IDEs for `__hdr__`  class var so we have to do it this way.
 
 |Module | Class name | Field name | Format | Default value |
 |:------|:-----------|:-----------|:-------|:--------------|
