@@ -1,6 +1,6 @@
 This is a general user-introduction to pypacker and will cover the topics of
 creating, analyzing, sending and receiving packets. For a quick dive-into
-check out the examples in the/examples directory.
+check out the examples in the /examples directory.
 
 # Needed imports
 
