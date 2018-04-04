@@ -112,7 +112,7 @@ Present layers can be accessed using the index notation::
 
 ```python
 tcp = pkt_ethernet[TCP]
-# No TCP layer found
+# TCP layer found
 if tcp is not None:
     print("TCP layer found: %s" % tcp)
 # This is equivalent to the next example (assuming TCP is really present)
