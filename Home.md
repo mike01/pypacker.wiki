@@ -107,7 +107,23 @@ This can be disabled by calling bin(update_auto_fields=False) to set custom valu
 
 # Analyzing packets
 
-All header values can be retrieved like in the previous examples. To check if
+All header values can be retrieved like in the previous examples. 
+Present layers can be accessed using the index notation::
+
+```python
+tcp = pkt_ethernet[TCP]
+# No TCP layer found
+if tcp is not None:
+    print("TCP layer found: %s" % tcp)
+# This is equivalent to the next example (assuming TCP is really present)
+tcp = pkt_ethernet.ip.tcp
+# ..which is equivalent to the next example
+tcp = pkt_ethernet.upper_layer.upper_layer
+# An alternative to check for a present layer (assuming there are 2 additional layers above Ethernet)
+if pkt_ethernet.upper_layer.upper_layer.__class__ == TCP.__class__:
+    print("TCP layer found: %s" % pkt_ethernet.upper_layer.upper_layer)
+```
+To check if
 a packet matches an other e.g. to find an answer packet, using the direction()
 method can become in handy. This will return the constants DIR_SAME, DIR_REV or DIR_UNKNOWN
 or an "OR"-concatination of some::
@@ -118,17 +134,6 @@ direction = ether1.direction
 # check direction explicitly
 if ether1.is_direction(ether2, DIR_REV):
 	print("found answer packet!")
-```
-
-All present layers can be accessed using the index notation::
-
-```python
-tcp = ethernet[TCP]
-# no TCP layer found
-if tcp is None:
-	print("no TCP layer found: %s" % tcp)
-# this is equivalent to the previous example (assuming TCP is really present)
-tcp = ethernet.ip.tcp
 ```
 
 # Read/write packets from/to file
