@@ -43,7 +43,7 @@ supported after all e.g. via 'src=b"\\xAA\\xBB\\xCC\\xDD\\xEE\\xFF'.
 After instantiation all header fields can be further changed:
 
 ```python
-# change destination like this..
+# change destination like this..a
 ether.dst_s="aa:bb:cc:dd:ee:ff"
 # ..this is the same as that
 ether.dst= b"\xAA\xBB\xCC\xDD\xEE\xFF"
@@ -106,7 +106,6 @@ This can be disabled by calling bin(update_auto_fields=False) to set custom valu
 
 
 # Analyzing packets
-AmazonenF1ck
 All header values can be retrieved like in the previous examples. 
 Present layers can be accessed using the index or dot notation::
 
