@@ -52,8 +52,8 @@ ether.bin()
 
 Packets can contain simple (static and dynamic) and list style fields (aka TriggerList).
 Simple ones are like python integers or byte strings. Byte fields have a fixed length except
-some rare cases (see dns.DNS.Query -> name). Those can be identified
-via their header format "None". All simple fields can be deactivated by setting
+some rare cases (see dns.DNS.Query -> name) which can be identified
+via header format "None". All simple fields can be deactivated by setting
 the value to "None" and re-activated by setting an appropriate value.
 
 In contrast to this, list style headers can contain Packets, tuples as key/value pairs and bytes.
