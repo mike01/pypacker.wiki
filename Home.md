@@ -106,22 +106,22 @@ This can be disabled by calling bin(update_auto_fields=False) to set custom valu
 
 
 # Analyzing packets
-
+AmazonenF1ck
 All header values can be retrieved like in the previous examples. 
-Present layers can be accessed using the index notation::
+Present layers can be accessed using the index or dot notation::
 
 ```python
 tcp = pkt_ethernet[TCP]
 # TCP layer found
 if tcp is not None:
     print("TCP layer found: %s" % tcp)
+# A more efficient way to check for a present layer (assuming there are 2 additional layers above Ethernet)
+if pkt_ethernet.upper_layer.upper_layer.__class__ == TCP.__class__:
+    print("TCP layer found: %s" % pkt_ethernet.upper_layer.upper_layer)
 # This is equivalent to the next example (assuming TCP is really present)
 tcp = pkt_ethernet.ip.tcp
 # ..which is equivalent to the next example
 tcp = pkt_ethernet.upper_layer.upper_layer
-# An alternative to check for a present layer (assuming there are 2 additional layers above Ethernet)
-if pkt_ethernet.upper_layer.upper_layer.__class__ == TCP.__class__:
-    print("TCP layer found: %s" % pkt_ethernet.upper_layer.upper_layer)
 ```
 To check if
 a packet matches an other e.g. to find an answer packet, using the direction()
