@@ -5,7 +5,7 @@ check out the examples in the /examples directory.
 # Needed imports
 
 In order to do anything with pypacker all relevant layers have to be imported.
-This will look like: from pypacker.layerX import PacketCLass. The following
+This will look like: "from pypacker.layerX import PacketClass". The following
 statement will import the ethernet layer:
 
 ```python
