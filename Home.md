@@ -97,7 +97,7 @@ tcp1 = TCP()
 packet = ip1 + tcp1
 # this will also change "p" in ip1
 packet.p = 123
-# this will also change packet.tcp1.sport
+# this will also change packet.tcp.sport
 tcp1.sport = 123
 ```
 
