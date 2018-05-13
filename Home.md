@@ -114,10 +114,13 @@ tcp = pkt_ethernet[TCP]
 # TCP layer found
 if tcp is not None:
     print("TCP layer found: %s" % tcp)
-# A more efficient way to check for a present layer (assuming there are 2 additional layers above Ethernet)
+# A more efficient way to check for a present layer
+if pkt[Ethernet, IP, TCP]:
+    print("TCP layer found: %s" % pkt[Ethernet, IP, TCP])
+# A more generic way to check for a layer (assuming 2 additional layers present above Ethernet)
 if pkt_ethernet.upper_layer.upper_layer.__class__ == TCP.__class__:
     print("TCP layer found: %s" % pkt_ethernet.upper_layer.upper_layer)
-# This is equivalent to the next example (assuming TCP is really present)
+# This is equivalent to the next example (assuming IP and TCP is really present)
 tcp = pkt_ethernet.ip.tcp
 # ..which is equivalent to the next example
 tcp = pkt_ethernet.upper_layer.upper_layer
