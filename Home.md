@@ -110,13 +110,14 @@ All header values can be retrieved like in the previous examples.
 Present layers can be accessed using the index or dot notation::
 
 ```python
+# Search for TCP in constallation "Ethernet + IP + TCP" (layer above TCP don't matter)
+if pkt[Ethernet, IP, TCP]:
+    print("TCP layer found: %s" % pkt[Ethernet, IP, TCP])
+# Search first occurence of TCP (warning: parses until TCP is found or highest layer reached)
 tcp = pkt_ethernet[TCP]
 # TCP layer found
 if tcp is not None:
     print("TCP layer found: %s" % tcp)
-# A more efficient way to check for a present layer
-if pkt[Ethernet, IP, TCP]:
-    print("TCP layer found: %s" % pkt[Ethernet, IP, TCP])
 # A more generic way to check for a layer (assuming 2 additional layers present above Ethernet)
 if pkt_ethernet.upper_layer.upper_layer.__class__ == TCP.__class__:
     print("TCP layer found: %s" % pkt_ethernet.upper_layer.upper_layer)
